@@ -8,7 +8,28 @@ Describe:
 ```
 kubectl --context <context> -n <namespace> describe pod <pod-name>
 ```
+Bash
+```
+kubectl --context <context> -n <namespace> exec -it <pod-name> -- /bin/bash
+```
+Bash container
+```
+kubectl --context <context> -n <namespace> exec -it <pod-name> -c <container> -- /bin/bash
+```
+Logs
+```
+kubectl --context <context> -n <namespace> logs <pod-name>
+```
+Events
+```
+kubectl --context <context> -n <namespace> get events --sort-by=.metadata.creationTimestamp | grep <pod-name>
+```
+Crashloops: https://managedkube.com/kubernetes/pod/failure/crashloopbackoff/k8sbot/troubleshooting/2019/02/12/pod-failure-crashloopbackoff.html
 
+Config map
+```
+kubectl --context <context> -n <namespace> describe cm <cm-name>
+```
 ## Additional
 Watch pods:
 ```
