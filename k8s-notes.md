@@ -49,6 +49,10 @@ Printenv:
 ```bash
 kubectl --context <context> -n <namespace> exec <pod-name> -- printenv >> env_vars.txt
 ```
+Secret
+```bash
+kubectl get secret --context <context> -n <namespace> my_name -o jsonpath="{.data.my_object}" | base64 --decode ; echo
+```
 
 Spin NodeJs:
 ```yaml
