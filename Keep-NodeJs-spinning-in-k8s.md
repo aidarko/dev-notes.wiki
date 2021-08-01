@@ -1,3 +1,31 @@
+## Vital
+
+Get pods:
+```
+kubectl --context <context> -n <namespace> get pods
+```
+Describe:
+```
+kubectl --context <context> -n <namespace> describe pod <pod-name>
+```
+
+## Additional
+Watch pods:
+```
+watch -n 5 'kubectl --context <context> -n <namespace> get pods | grep netacea'
+```
+
+Install "ps aux"
+```
+apt-get update && apt-get install -y procps
+```
+
+Printenv:
+```
+kubectl --context <context> -n <namespace> exec <pod-name> -- printenv >> env_vars.txt
+```
+
+Spin NodeJs:
 ```
 apiVersion: v1
 kind: Pod
