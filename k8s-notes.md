@@ -54,7 +54,7 @@ Secret
 kubectl get secret --context <context> -n <namespace> my_name -o jsonpath="{.data.my_object}" | base64 --decode ; echo
 ```
 
-Spin NodeJs:
+Spin NodeJs temporarily:
 ```yaml
 apiVersion: v1
 kind: Pod
@@ -68,3 +68,4 @@ spec:
     command: [ "/bin/bash", "-c", "--" ]
     args: [ "while true; do sleep 30; done;" ]
 ```
+`kubectl --context <context> -n <namespace> apply -f nodejs_test`
