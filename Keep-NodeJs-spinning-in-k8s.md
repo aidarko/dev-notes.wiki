@@ -30,6 +30,10 @@ Config map
 ```
 kubectl --context <context> -n <namespace> describe cm <cm-name>
 ```
+Rollout restart deployment
+```
+kubectl --context <context> -n <namespace> rollout restart deployment <d-name>
+```
 ## Additional
 Watch pods:
 ```
