@@ -1,57 +1,57 @@
 ## Vital
 
 Get pods:
-```
+```bash
 kubectl --context <context> -n <namespace> get pods
 ```
 Describe:
-```
+```bash
 kubectl --context <context> -n <namespace> describe pod <pod-name>
 ```
 Bash
-```
+```bash
 kubectl --context <context> -n <namespace> exec -it <pod-name> -- /bin/bash
 ```
 Bash container
-```
+```bash
 kubectl --context <context> -n <namespace> exec -it <pod-name> -c <container> -- /bin/bash
 ```
 Logs
-```
+```bash
 kubectl --context <context> -n <namespace> logs <pod-name>
 ```
 Events
-```
+```bash
 kubectl --context <context> -n <namespace> get events --sort-by=.metadata.creationTimestamp | grep <pod-name>
 ```
 Crashloops: https://managedkube.com/kubernetes/pod/failure/crashloopbackoff/k8sbot/troubleshooting/2019/02/12/pod-failure-crashloopbackoff.html
 
 Config map
-```
+```bash
 kubectl --context <context> -n <namespace> describe cm <cm-name>
 ```
 Rollout restart deployment
-```
+```bash
 kubectl --context <context> -n <namespace> rollout restart deployment <d-name>
 ```
 ## Additional
 Watch pods:
-```
+```bash
 watch -n 5 'kubectl --context <context> -n <namespace> get pods | grep netacea'
 ```
 
 Install "ps aux"
-```
+```bash
 apt-get update && apt-get install -y procps
 ```
 
 Printenv:
-```
+```bash
 kubectl --context <context> -n <namespace> exec <pod-name> -- printenv >> env_vars.txt
 ```
 
 Spin NodeJs:
-```
+```yaml
 apiVersion: v1
 kind: Pod
 metadata:
