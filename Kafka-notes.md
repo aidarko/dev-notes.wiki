@@ -6,10 +6,9 @@
     --property schema.registry.url=https://<my-schema-registry-url>
 ```
 
-```
----------------------------------------------------------------------------------------------------------
-Producing messages in kafka line by line
----------------------------------------------------------------------------------------------------------
+```bash
+# Producing messages in kafka line by line
+
 export CONFLUENT_HOME=<confluent-home>
 export BROKER_LIST=localhost:9092
 export TOPIC=<topic>
