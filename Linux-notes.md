@@ -1,3 +1,17 @@
+Merge files:
+```bash
+find . -name "file*.txt" | xargs cat > ./merged.txt
+```
+
+Find content on path recursively:
+```bash
+grep -rnw '/opt/mypath/' -e 'error' -i
+```
+scp multiple files
+```bash
+scp -i key.pem user@10.0.0.0:/opt/mypath/"file*.txt" <destination>
+```
+
 Loop over str values
 ```bash
 for VARIABLE in var1 var2 var3
