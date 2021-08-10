@@ -1,3 +1,4 @@
+#### Get message
 ```bash
 =======================
 ==== GET MESSAGE   ====
@@ -7,7 +8,9 @@ AWS_RECORD=$(aws --profile kinesis-test --region=eu-west-1 kinesis get-records -
 echo ${AWS_RECORD} | grep Data
    
 {"date":"value-248-2019-11-20T09:59:58.747Z","randomNumber":00000,"timestamp":"000"}
-
+```
+#### Put message
+```bash
 =======================
 ==== PUT MESSAGE   ====
 =======================
@@ -16,7 +19,9 @@ put-record \
 --data "{test-yo}" \
 --stream-name stream-name-ingest \
 --partition-key whatever   
-
+```
+#### Iterate shard
+```bash
 =======================
 ==== ITERATE SHARD ====
 =======================
@@ -30,8 +35,9 @@ do
         echo "" >> data_stream.txt
     SHARD_ITERATOR=$(echo ${AWS_RECORD} | jq -r '.NextShardIterator')
 done
+```
 
-
+```bash
 # decrypted
 SHARD_ITERATOR=$(aws kinesis --profile kinesis-test --region=eu-west-1 get-shard-iterator --shard-id shardId-000000000000 --shard-iterator-type TRIM_HORIZON --stream-name stream-name-ingest --query 'ShardIterator' | tr -d \")
 while [ true ]
@@ -44,8 +50,10 @@ do
         done
     SHARD_ITERATOR=$(echo ${AWS_RECORD} | jq -r '.NextShardIterator')
 done
+```
 
-# with time
+with time
+```bash
 #set time
     FROM_TIMESTAMP=$(date -v -24H +%Y-%m-%dT%H:%M:%S.400-00:00)
 # list shards
@@ -64,6 +72,5 @@ do
         done
     SHARD_ITERATOR=$(echo ${AWS_RECORD} | jq -r '.NextShardIterator')
 done
-
 ```
 
