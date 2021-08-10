@@ -26,3 +26,8 @@ do
     echo "-----"
 done
 ```
+find running java process and kill
+```
+pgrep java
+pkill java
+```
