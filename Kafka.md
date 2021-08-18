@@ -41,10 +41,6 @@ Worth reading: [Official Confluent SSL documentation](https://docs.confluent.io/
 
 Confluent script to generate self-signed certificate: [link](https://github.com/confluentinc/confluent-platform-security-tools/blob/master/kafka-generate-ssl.sh)
 
-Command to check certificate:
-
-    openssl x509 -in cerfile.cer -noout -text
-
 ### Certificates creation overvoew
 
 1. Create CA (Certificate Authority) that will be used for signing certificate
@@ -122,6 +118,10 @@ Example of properties, which might be used for mtls authentication.
 4. To verify if your server is set up properly for SSL mode, use:
 
        openssl s_client -debug -connect localhost:9092 -tls1
+
+    Check certificate:
+
+       openssl x509 -in cerfile.cer -noout -text
 
 5. In case of OOM error, use:
 
