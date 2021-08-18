@@ -78,18 +78,11 @@ Command to check certificate:
 
 
 
-
-
-
-
-
-
-Example of `admin.properties`, which might be used for mtls authentication.
+Example of properties, which might be used for mtls authentication.
 
     security.protocol=SSL
     ssl.truststore.location=/path/to/truststore.jks
     ssl.truststore.password=<your-truststore-password>
-    # Empty for self-signed certificates
     ssl.endpoint.identification.algorithm=
 
     ssl.keystore.location=/path/to/keystore.p12
