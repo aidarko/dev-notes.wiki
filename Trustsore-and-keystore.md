@@ -25,3 +25,13 @@ openssl pkcs12 -in keystore.jks -nodes -nocerts -out private.key
 keytool -keystore keystore.jks -alias CARoot -import -file ca.crt
 keytool -keystore keystore.jks -alias localhost -import -file keystore-signed
 ```
+
+```
+> show certs
+keytool -list -keystore client.keystore.jks -v
+```
+
+```
+> remove cert from keystore
+keytool -delete -noprompt -alias admin -keystore /var/private/ssl/keystore/kafka.keystore.jks 
+```
