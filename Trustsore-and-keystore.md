@@ -33,5 +33,5 @@ keytool -list -keystore client.keystore.jks -v
 
 ```
 > remove cert from keystore
-keytool -delete -noprompt -alias admin -keystore /var/private/ssl/keystore/kafka.keystore.jks 
+keytool -delete -noprompt -alias admin -keystore /path/to/keystore.jks 
 ```
