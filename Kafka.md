@@ -123,4 +123,4 @@ Example of properties, which might be used for mtls authentication.
 
 5. In case of OOM error, use:
 
-      export KAFKA_HEAP_OPTS="-Xms256M -Xmx4G"
+       export KAFKA_HEAP_OPTS="-Xms256M -Xmx4G"
