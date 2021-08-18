@@ -95,27 +95,29 @@ Example of properties, which might be used for mtls authentication.
 
 1. Test flow (plaintext):
 
-        ./bin/kafka-topics --create --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1 --topic test1
-        ./bin/kafka-console-producer --bootstrap-server localhost:9092 --topic test1
-        ./bin/kafka-console-consumer --bootstrap-server localhost:9092 --topic test1 --from-beginning
+       ./bin/kafka-topics --create --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1 --topic test1
+       ./bin/kafka-console-producer --bootstrap-server localhost:9092 --topic test1
+       ./bin/kafka-console-consumer --bootstrap-server localhost:9092 --topic test1 --from-beginning
 
 2. Test flow (ssl authentication):
    Prepare mtls.props for internal tooling:
          
-         security.protocol=SSL
-         ssl.truststore.location=/path/to/truststore.jks
-         ssl.truststore.password=<your-truststore-password>
-         ssl.endpoint.identification.algorithm=
+       security.protocol=SSL
+       ssl.truststore.location=/path/to/truststore.jks
+       ssl.truststore.password=<your-truststore-password>
+       ssl.endpoint.identification.algorithm=
 
-         ssl.keystore.location=/path/to/keystore.jks
-         ssl.keystore.password=<your-keystore-password>
-         ssl.key.password=<your-keystore-password>
-         ssl.enabled.protocols=TLSv1.2
-         ssl.client.auth=required
+       ssl.keystore.location=/path/to/keystore.jks
+       ssl.keystore.password=<your-keystore-password>
+       ssl.key.password=<your-keystore-password>
+       ssl.enabled.protocols=TLSv1.2
+       ssl.client.auth=required
    
-         ./bin/kafka-topics --create --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1 --topic test1 --command-config mtls.props
-         ./bin/kafka-console-producer --bootstrap-server localhost:9092 --topic test1 --producer.config mtls.props
-         ./bin/kafka-console-consumer --bootstrap-server localhost:9092 --topic test1 --from-beginning --consumer.config mtls.props
+    Commands:
+
+       ./bin/kafka-topics --create --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1 --topic test1 --command-config mtls.props
+       ./bin/kafka-console-producer --bootstrap-server localhost:9092 --topic test1 --producer.config mtls.props
+       ./bin/kafka-console-consumer --bootstrap-server localhost:9092 --topic test1 --from-beginning --consumer.config mtls.props
 
 4. To verify if your server is set up properly for SSL mode, use:
 
