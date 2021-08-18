@@ -41,12 +41,6 @@ Worth reading: [Official Confluent SSL documentation](https://docs.confluent.io/
 
 Confluent script to generate self-signed certificate: [link](https://github.com/confluentinc/confluent-platform-security-tools/blob/master/kafka-generate-ssl.sh)
 
-### Certificates creation overvoew
-
-1. Create CA (Certificate Authority) that will be used for signing certificate
-2. Create Truststore and import ca-cert (from step 1)
-3. Create Keystore(s) for the Kafka brokers
-
 ### Certificates creation details
 
 1. Create a self-signed X509 certificate for the CA (the CSR will be signed with it):
