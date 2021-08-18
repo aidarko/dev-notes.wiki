@@ -36,3 +36,64 @@ to the desired broker (instead of a malicious one).
 
 > truststore stores all the certificates that the application should trust
 Importing a certificate into one’s truststore also means trusting all certificates that are signed by that certificate. 
+
+Worth reading: [Official Confluent SSL documentation](https://docs.confluent.io/platform/current/kafka/encryption.html)
+
+Confluent script to generate self-signed certificate: [link](https://github.com/confluentinc/confluent-platform-security-tools/blob/master/kafka-generate-ssl.sh)
+
+Command to check certificate:
+
+    openssl x509 -in cerfile.cer -noout -text
+
+### Certificates creation overvoew
+
+1. Create CA (Certificate Authority) that will be used for signing certificate
+2. Create Truststore and import ca-cert (from step 1)
+3. Create Keystore(s) for the Kafka brokers
+
+### Certificates creation details
+
+1. Create a self-signed X509 certificate for the CA (the CSR will be signed with it):
+
+        openssl req -new -x509 -days 10000 -key ca/ca.key -out ca/ca.crt
+
+2. Create CSR (sign request)
+
+        openssl req -new -newkey rsa:1024 -nodes -keyout mykey.pem -out myreq.pem
+
+3. Now the trust store's private key (CA) will sign the keystore's certificate.
+
+        openssl x509 -req -CA ca/ca.key -CAkey ca/ca.crt \
+          -in myreq.pem -out my-signed-cert \
+          -days 365 -CAcreateserial
+
+4. https://docs.oracle.com/cd/E19509-01/820-3503/ggfhb/index.html
+
+    `cat mykey.pem my-signed-cert > mykeycertificate.pem.txt`
+
+5. Generate PKCS strore:
+
+        openssl pkcs12 -export -in mykeycertificate.pem.txt -out mykeystore.pkcs12 \
+          -name myAlias -noiter -nomaciter
+
+
+
+
+
+
+
+
+
+Example of `admin.properties`, which might be used for mtls authentication.
+
+    security.protocol=SSL
+    ssl.truststore.location=/path/to/truststore.jks
+    ssl.truststore.password=<your-truststore-password>
+    # Empty for self-signed certificates
+    ssl.endpoint.identification.algorithm=
+
+    ssl.keystore.location=/path/to/keystore.p12
+    ssl.keystore.password=<your-keystore-password>
+    ssl.key.password=<your-keystore-password>
+    ssl.enabled.protocols=TLSv1.2
+    ssl.client.auth=required
