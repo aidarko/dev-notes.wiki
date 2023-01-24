@@ -80,6 +80,6 @@ scala> spark.read.json("s3://itv-retail/retail_db_json/orders").show
 scala> val orders = spark.read.json("s3://itv-retail/retail_db_json/orders") ## dataframe
 scala> orders.groupBy("order_status").count.show
 scala> orders.groupBy(lower(col("order_status"))).count.show
-## same as ^
+##                  same as ^
 scala> orders.groupBy(lower($"order_status")).count.show
 ```
