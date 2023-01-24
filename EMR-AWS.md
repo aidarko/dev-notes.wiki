@@ -1,4 +1,6 @@
 ### Glue catalogue
+Can make S3, RDS, Dynamo as a table in a catalog. Provides data integration.
+
 When creating a cluster we may set up `AWS Glue Data Catalog settings(optional)` -> check `Use for Spark table metadata`. It makes accessible resources via Glue from EMR.
 ```bash
 spark-sql --master yarn
