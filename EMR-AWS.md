@@ -44,5 +44,5 @@ orders.groupBy('order_status').count().show() ## shows countBy status
 |      COMPLETE|22899|
 +--------------+-----+
 
->>> orders.groupBy(lower('order_status')).count().show() ## shows countBy status
+>>> orders.groupBy(lower('order_status')).count().show() ## shows order_status in lower case
 ```
