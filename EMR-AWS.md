@@ -2,6 +2,7 @@
 1. Create EMR cluster with Spark and Hadoop. Link spark metadata to Glue.
 2. Get ghactivity data
 3. Upload data.
+4. Try out cli (`spark-shell`, `pyspark`), notebook (`Jupiter`)
 
 
 ### Data source
@@ -83,3 +84,6 @@ scala> orders.groupBy(lower(col("order_status"))).count.show
 ##                  same as ^
 scala> orders.groupBy(lower($"order_status")).count.show
 ```
+
+### Notebook
+Create a cluster with JupiterEnterpriseGateway.
