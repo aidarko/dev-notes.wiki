@@ -1,9 +1,12 @@
 ### Overview
-1. Create EMR cluster with Spark and Hadoop. Link spark metadata to Glue.
+1. Create EMR cluster with Spark and Hadoop (master, core and task nodes). Link spark & hive metadata to Glue.
 2. Get ghactivity data
 3. Upload data.
 4. Try out cli (`spark-shell`, `pyspark`), notebook (`Jupiter`)
+5. In EMR there are Notebooks for test ideas.
 
+More:
+* Set up Python in [VSCode](https://www.udemy.com/course/mastering-aws-elastic-map-reduce-for-data-engineers/learn/lecture/32996154#questions) 
 
 ### Data source
 Source https://www.gharchive.org/<br>
@@ -86,4 +89,23 @@ scala> orders.groupBy(lower($"order_status")).count.show
 ```
 
 ### Notebook
-Create a cluster with JupiterEnterpriseGateway.
+Create a cluster with `JupiterEnterpriseGateway`.<br>
+A was for data scientists/engineers to test their ideas.
+
+Set up boto3 (*Boto3 makes it easy to integrate your Python application, library, or script with AWS services including Amazon S3, Amazon EC2, Amazon DynamoDB, and more.*) in cluster bootstrap: `/usr/bin/pip3 install boto3=1.24.17`
+
+`ipynb` file extension is used for computational notebooks that can be open with Jupyter Notebook.
+
+create new `*.ipynb` file (Jupiter):
+```python
+import os
+```
+```python
+os.environ.setdefault('AWS_PROFILE', 'analytiqs')
+```
+In cmd `export AWS_PROFILE=analytiqs` allows to run aws commands without specifying profile: `aws emr list-clusters --active`
+
+In ipynb
+```python
+
+```
