@@ -103,9 +103,20 @@ import os
 ```python
 os.environ.setdefault('AWS_PROFILE', 'analytiqs')
 ```
+```python
+import boto3
+s3_client = boto3.client('s3')
+bukcets = s3_client.list_buckets()['Buckets']
+for bucket in buckets:
+    print(bucket['Name'])
+```
 In cmd `export AWS_PROFILE=analytiqs` allows to run aws commands without specifying profile: `aws emr list-clusters --active`
 
-In ipynb
-```python
-
+### Using Boto3 on EMR's master
+On EMR since we have boto3 and profile is set:
+```bash
+python 
+>>> import boto3
+>>> s3_client = boto3.client('s3')
+>>> s3_client.list_buckets()
 ```
