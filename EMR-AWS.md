@@ -1,4 +1,15 @@
-### Overview
+# Table of contents
+1. [Introduction](#introduction)
+    1. [Overview](#Overview)
+    1. [S3 data source](#s3datasource)
+    1. [Glue](#gluecatalogue)
+    1. [Sparksql](#sparksql)
+2. [Some paragraph](#paragraph1)
+    1. [Sub paragraph](#subparagraph1)
+3. [Another paragraph](#paragraph2)
+
+## Introduction <a name="introduction"></a>
+### Overview<a name="Overview"></a>
 1. Create EMR cluster with Spark and Hadoop (master, core and task nodes). Link spark & hive metadata to Glue.
 2. Get ghactivity data
 3. Upload data.
@@ -8,7 +19,7 @@
 More:
 * Set up Python in [VSCode](https://www.udemy.com/course/mastering-aws-elastic-map-reduce-for-data-engineers/learn/lecture/32996154#questions) 
 
-### Data source
+### S3 data source <a name="s3datasource"></a>
 Source https://www.gharchive.org/<br>
 In s3 bucket: s3://itv-guthub/landing/ghactivity<br>
 In master node:
@@ -21,7 +32,7 @@ wget <see on gharchive.org>
 hdfs dfs -copyFromLocal * s3://itv-github/landing/ghactivity
 ```
 
-### Glue catalogue
+### Glue catalogue <a name="gluecatalogue"></a>
 Glue - serverless data integration service.
 Can make S3, RDS, Dynamo as a table in a catalog. 
 
@@ -30,7 +41,7 @@ When creating a cluster we may set up `AWS Glue Data Catalog settings(optional)`
 spark-sql --master yarn
 ```
 
-### spark-sql
+### spark-sql <a name="sparksql"></a>
 With running EMR cluster, connect to Master node of the cluster.
 ```bash
 ## Launch spark-sql session with Yarn
